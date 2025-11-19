@@ -1,0 +1,51 @@
+<?php
+/*
+    linear_search.php
+    -------------------
+    This program performs a simple Linear Search on an array.
+
+    Requirements:
+    - Create an array of at least 10 elements.
+    - Ask the user to input a value to search.
+    - Implement Linear Search manually (no built-in search functions).
+    - Output whether the item was found and the index.
+*/
+
+/**
+ * linearSearch()
+ * --------------
+ * Performs a manual linear search on an array.
+ * Loops through each element one-by-one and compares it with the target.
+ *
+ * @param array $array - Array to search through
+ * @param mixed $target - Value to search for
+ * @return int - Returns the index if found, otherwise -1
+ */
+function linearSearch($array, $target)
+{
+    // Loop through array manually
+    for ($i = 0; $i < count($array); $i++) {
+        if ($array[$i] == $target) { 
+            return $i; // Return index where item is found
+        }
+    }
+    return -1; // Not found
+}
+
+// Create sample array (at least 10 elements)
+$data = [12, 7, 25, 89, 3, 17, 25, 42, 51, 9];
+
+// Ask user for input
+echo "Enter value to search: ";
+$input = trim(fgets(STDIN));
+
+// Perform search
+$searchResult = linearSearch($data, $input);
+
+// Output results
+if ($searchResult !== -1) {
+    echo "$input found at index $searchResult." . PHP_EOL;
+} else {
+    echo "$input not found in the array." . PHP_EOL;
+}
+?>
